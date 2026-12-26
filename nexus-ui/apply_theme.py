@@ -59,7 +59,7 @@ body{
 """
 marker = "NEXUS Premium Slate: visual-only refresh"
 if marker not in html:
-    html = html.replace("</style>", css + "\\n</style>", 1)
+    html = html.replace("</style>", css + "\n</style>", 1)
 html = html.replace('<meta name="theme-color" content="#10131b">',
                     '<meta name="theme-color" content="#0b0f14">')
 target.write_text(html, encoding="utf-8")
