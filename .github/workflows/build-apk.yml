@@ -1,0 +1,50 @@
+name: Build NEXUS APK
+
+on:
+  push:
+    paths:
+      - 'NEXUS-Phase10-Fixed.zip'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract fixed project
+        run: |
+          if [ ! -f NEXUS-Phase10-Fixed.zip ]; then
+            echo "Upload NEXUS-Phase10-Fixed.zip to the repository root first."
+            exit 1
+          fi
+          unzip -q NEXUS-Phase10-Fixed.zip -d .
+          test -f NEXUS/app/build.gradle.kts
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        working-directory: NEXUS
+        run: gradle --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-debug-apk
+          path: NEXUS/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
