@@ -39,7 +39,7 @@ jobs:
           }
           GRADLE
       - name: Apply NEXUS Premium Slate visual refresh
-        if: ${{ inputs.apply_visual_refresh != false }}
+        if: ${{ github.event_name == 'push' || inputs.apply_visual_refresh }}
         run: python3 nexus-ui/apply_theme.py app/src/main/assets/index.html
       - name: Set up Java
         uses: actions/setup-java@v4
