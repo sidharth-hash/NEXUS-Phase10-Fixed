@@ -1,13 +1,22 @@
-# NEXUS Phase 10 Fixed
+# NEXUS 2.0 · Premium Slate
 
-This repository is prepared to build the fixed NEXUS Android project with GitHub Actions.
+This repository is an independent visual-refresh build of NEXUS. The original repository remains unchanged.
+
+## What changed
+- Premium Slate palette: charcoal and midnight slate surfaces with restrained purple, cyan, emerald, and warm amber accents.
+- Cleaner card surfaces, softer borders, clearer progress bars, and refreshed chart colors.
+- Subtle hover transitions and reduced visual noise.
+- The refresh is applied to the existing WebView dashboard during the Android build.
+
+## What did not change
+- Task, notes, calendar, projects, focus timer, habits, journal, analytics, deadline planning, and wellbeing behavior.
+- Local storage/data model and Android bridge behavior.
+- App name and branding.
 
 ## Build
+1. Open **Actions**.
+2. Run **Build NEXUS Companion APK**.
+3. Keep **Apply visual refresh** enabled.
+4. Download the **NEXUS-Premium-Slate-debug-APK** artifact after the workflow succeeds.
 
-1. Upload the provided `NEXUS-Phase10-Fixed.zip` file to the repository root.
-2. GitHub Actions will start automatically, or run **Build NEXUS APK** from the Actions tab.
-3. When the workflow succeeds, open the run and download the `NEXUS-debug-apk` artifact.
-
-The ZIP should contain the top-level `NEXUS/` project directory. The workflow extracts it and runs `gradle assembleDebug`.
-
-The source fixes have not yet been device-tested. The APK must be installed and checked on an Android device before treating screen-time tracking and app blocking as verified.
+The source archive is included at the repository root. The debug APK must pass GitHub Actions before it should be treated as buildable. Physical-device testing is still required for Android usage access and accessibility-based focus blocking.
